@@ -24,15 +24,18 @@ export class Sidebar {
 
   protected readonly mainMenu: SidebarLink[] = [
     { label: 'หน้าหลัก', icon: 'home', active: true },
-    { label: 'ข่าวสาร / ประกาศ', icon: 'campaign' },
-    { label: 'ปฏิทินการศึกษา', icon: 'calendar_month' },
-    { label: 'ตารางเรียน / สอบ', icon: 'date_range' },
-    { label: 'ลงทะเบียนเรียน', icon: 'menu_book' },
-    { label: 'ผลการเรียน', icon: 'school' },
-    { label: 'การเงิน / ค่าธรรมเนียม', icon: 'paid' },
-    { label: 'ประเมินอาจารย์', icon: 'star_border' },
-    { label: 'คำร้อง / แบบฟอร์ม', icon: 'description' },
-    { label: 'ตรวจสอบคำร้อง', icon: 'fact_check' },
+    { label: 'ขั้นตอนการขอเอกสารออนไลน์', icon: 'menu_book' },
+    { label: 'ขั้นตอนการขอเอกสารด้วยตนเอง(Walk-in)', icon: 'menu_book' },
+    { label: 'ค้นหารายวิชาที่เปิดสอน', icon: 'date_range' },
+    { label: 'ตารางเรียนนักศึกษา', icon: 'calendar_month' },
+    { label: 'ตารางการใช้ห้องเรียน', icon: 'calendar_month' },
+    { label: 'หลักสูตรที่เปิดสอน', icon: 'school' },
+    { label: 'คำถามที่พบบ่อย', icon: 'fact_check' },
+    { label: 'แนะนำหน่วยงาน', icon: 'star_border' },
+    { label: 'Download แบบฟอร์ม', icon: 'description' },
+    { label: 'e-Thesis/IS RMUTP(เฉพาะ ป.โท/ป.เอก)', icon: 'description' },
+    { label: 'ระบบรับสมัครนักศึกษาใหม่', icon: 'school' },
+    { label: 'ตรวจสอบนักศึกษา', icon: 'school' },   
     { label: 'ติดต่อเรา', icon: 'contact_support' },
   ];
 
