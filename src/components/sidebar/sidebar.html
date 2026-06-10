@@ -1,0 +1,36 @@
+﻿<aside class="flex flex-col gap-[18px]">
+  <section [class]="classes.card">
+    <div [class]="classes.title">เมนูหลัก</div>
+
+    <nav class="flex flex-col p-2.5" aria-label="เมนูหลัก">
+      @for (item of mainMenu; track item.label) {
+        <a [class]="item.active ? classes.activeLink : classes.link" href="#">
+          <span [class]="item.active ? classes.activeIcon : classes.icon">{{ item.icon }}</span>
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </section>
+
+  <section [class]="classes.card">
+    <div [class]="classes.title">คู่มือการใช้งาน</div>
+
+    <div class="flex flex-col p-2.5">
+      @for (guide of guides; track guide.label) {
+        <a [class]="classes.link" href="#">
+          <span [class]="classes.icon">{{ guide.icon }}</span>
+          {{ guide.label }}
+        </a>
+      }
+    </div>
+  </section>
+
+  <section [class]="classes.callCard">
+    <span class="material-icons text-[42px] text-[#4b16b4]">headset_mic</span>
+    <div>
+      <h3 class="mb-1.5 text-base font-bold text-[#4b16b4]">RMUTP Call Center</h3>
+      <p class="m-0 text-sm text-[#4c3aaa]">02 665 3777 ต่อ 6300</p>
+      <small class="text-xs text-[#66708f]">จันทร์ - ศุกร์ 08:30 - 16:30 น.</small>
+    </div>
+  </section>
+</aside>

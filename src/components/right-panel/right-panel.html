@@ -1,0 +1,51 @@
+﻿<aside class="flex flex-col gap-[18px] lg:col-span-2 lg:grid lg:grid-cols-3 xl:col-span-1 xl:flex xl:flex-col">
+  <section [class]="classes.panel">
+    <div [class]="classes.title">
+      <span>ข่าวสาร / ประกาศล่าสุด</span>
+      <a [class]="classes.action" href="#">ดูทั้งหมด</a>
+    </div>
+
+    @for (item of newsItems; track item.title; let isLast = $last) {
+      <article [class]="isLast ? classes.newsLastItem : classes.newsItem">
+        <span [class]="classes.icon">campaign</span>
+        <div>
+          <h3 [class]="classes.itemTitle">{{ item.title }}</h3>
+          <p [class]="classes.itemText">{{ item.description }}</p>
+          <time [class]="classes.itemDate">{{ item.date }}</time>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section [class]="classes.panel">
+    <div [class]="classes.title">
+      <span>ปฏิทินการศึกษา</span>
+      <a [class]="classes.action" href="#">ดูทั้งหมด</a>
+    </div>
+
+    @for (item of calendarItems; track item.title; let isLast = $last) {
+      <article [class]="isLast ? classes.calendarLastItem : classes.calendarItem">
+        <span [class]="classes.smallIcon">calendar_month</span>
+        <h3 [class]="classes.itemTitle">{{ item.title }}</h3>
+        <time [class]="classes.calendarTime">
+          <small>{{ item.dayLabel }}</small>
+          <strong [class]="classes.dateNumber">{{ item.dateNumber }}</strong>
+          <span>{{ item.month }}</span>
+        </time>
+      </article>
+    }
+  </section>
+
+  <section [class]="classes.panel">
+    <div [class]="classes.titleNoAction">ช่องทางการติดต่อ</div>
+
+    <div [class]="classes.contactList">
+      @for (item of contactItems; track item.text) {
+        <p [class]="classes.contactItem">
+          <span [class]="classes.contactIcon">{{ item.icon }}</span>
+          <span class="whitespace-pre-line">{{ item.text }}</span>
+        </p>
+      }
+    </div>
+  </section>
+</aside>

@@ -1,0 +1,49 @@
+﻿<section [class]="classes.card">
+  <div [class]="classes.title">
+    <span class="material-icons text-[26px]">campaign</span>
+    <h1 class="m-0 text-lg">ประกาศเรื่อง</h1>
+  </div>
+
+  @for (item of announcements; track item.title; let isLast = $last) {
+    <article [class]="isLast ? classes.lastItem : classes.item">
+      <h2 [class]="classes.itemTitle">
+        {{ item.title }}
+        @if (item.highlight) {
+          <strong class="text-[#ff0033]">{{ item.highlight }}</strong>
+        }
+      </h2>
+
+      @if (item.description) {
+        <p [class]="classes.paragraph">
+          {{ item.description }}
+          @if (item.link) {
+            <a class="text-[#0869c9]" [href]="item.link">{{ item.link }}</a>
+          }
+        </p>
+      }
+
+      @if (item.bullets) {
+        <ul [class]="classes.list">
+          @for (bullet of item.bullets; track bullet) {
+            <li>{{ bullet }}</li>
+          }
+        </ul>
+      }
+
+      @if (item.image) {
+        <img [class]="classes.banner" [src]="item.image.src" [alt]="item.image.alt" />
+      }
+
+      @if (item.author || item.date) {
+        <p [class]="classes.meta">
+          @if (item.author) {
+            <span [class]="classes.author">ประกาศโดย : {{ item.author }}</span>
+          }
+          @if (item.date) {
+            <span>วันที่ประกาศ : {{ item.date }}</span>
+          }
+        </p>
+      }
+    </article>
+  }
+</section>
